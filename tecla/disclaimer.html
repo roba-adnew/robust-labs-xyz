@@ -134,6 +134,13 @@
     .copy-btn:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
     .copy-note { font-size: .8rem; color: var(--t3); }
 
+    /* ── The sharing icon, as the keyboard draws it ───────────────────── */
+    .shots { display: flex; gap: 1rem; flex-wrap: wrap; margin: .8rem 0 .4rem; }
+    .shots figure { margin: 0; }
+    .shots img { display: block; width: 130px; height: auto; border-radius: 8px; border: 1px solid var(--bd-hi); }
+    .shots figcaption { font-family: var(--fn-mono); font-size: .72rem; color: var(--t3); margin-top: .35rem; }
+    [data-theme="dark"] .for-light, [data-theme="light"] .for-dark { display: none; }
+
     /* ── Footer ────────────────────────────────────────────────────────── */
     footer { max-width: 720px; margin: 0 auto; padding: 2rem; border-top: 1px solid var(--bd); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
@@ -198,7 +205,20 @@
 
     <h3>How you can tell it is on</h3>
     <ul>
-      <li>An orange broadcast icon at the left end of the strip above the keys, whenever Tecla is recording. Tap it to pause: it turns grey with a line through it, and nothing is recorded until you tap it again.</li>
+      <li>An orange broadcast icon at the left end of the strip above the keys, whenever Tecla is recording. Tap it to pause: it turns grey with a line through it, and nothing is recorded until you tap it again.
+        <div class="shots">
+          <figure>
+            <img class="for-dark" src="sharing-on-dark.png" width="130" height="38" alt="The keyboard's suggestion strip with an orange broadcast icon at its left end: sharing is on." />
+            <img class="for-light" src="sharing-on-light.png" width="130" height="38" alt="The keyboard's suggestion strip with an orange broadcast icon at its left end: sharing is on." />
+            <figcaption>Sharing</figcaption>
+          </figure>
+          <figure>
+            <img class="for-dark" src="sharing-paused-dark.png" width="130" height="38" alt="The same icon in grey with a line through it: sharing is paused." />
+            <img class="for-light" src="sharing-paused-light.png" width="130" height="38" alt="The same icon in grey with a line through it: sharing is paused." />
+            <figcaption>Paused</figcaption>
+          </figure>
+        </div>
+      </li>
       <li>In the Tecla app, on the Keyboard tab, the Share autocorrect data switch, with the time of the last upload under it.</li>
     </ul>
 
@@ -274,7 +294,11 @@
 
     // Copies the page as plain Markdown, so a tester can hand it to an assistant whole.
     function pageAsText() {
-      var clean = function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); };
+      var clean = function (el) {
+        var copy = el.cloneNode(true);
+        copy.querySelectorAll('.shots').forEach(function (n) { n.remove(); });   // pictures, not text
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
       var out = [];
       document.querySelectorAll('#disclaimer > *').forEach(function (el) {
         if (el.classList.contains('copy-row')) return;
