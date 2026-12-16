@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Third Wind privacy policy — Robust Labs</title>
+  <meta name="description" content="Third Wind, the interval timer for iPhone and Apple Watch, collects no data. What it keeps on your devices and in Apple Health." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" id="favicon" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rl-theme');
+        var t = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = t;
+        var f = document.getElementById('favicon');
+        if (f && t === 'light') f.href = '../assets/favicon-light.svg';
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Space+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens (shared with the landing page) ─────────────────────────── */
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --orange:#F7A521; --yellow:#F4D21C; --green:#1CA45A; --green-neon:#34E37B; --snug:.024em;
+      --bg:#0E0B08; --surf:#1C140F; --bd:rgba(239,231,221,0.10); --bd-hi:rgba(239,231,221,0.18);
+      --t1:#EFE7DD; --t2:#9D9081; --t3:#635646;
+      --ac:#F7A521; --ac-glow:rgba(247,165,33,0.10); --ac-dim:rgba(247,165,33,0.42); --on-ac:#16110B;
+      --nav-bg:rgba(14,11,8,0.82);
+      --fn:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+      --fn-display:"Archivo Black","Space Grotesk",sans-serif;
+      --fn-mark:"Bungee","Archivo Black",sans-serif;
+      --fn-mono:"Spline Sans Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      --r:10px;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg:#D6D6D5; --surf:#E3E3E1; --bd:rgba(26,22,17,0.12); --bd-hi:rgba(26,22,17,0.24);
+      --t1:#1A1611; --t2:#5C5347; --t3:#8A8073;
+      --ac:#16894A; --ac-glow:rgba(28,164,90,0.12); --ac-dim:rgba(28,164,90,0.42); --on-ac:#FFFFFF;
+      --nav-bg:rgba(214,214,213,0.82);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--t1);
+      font-family: var(--fn); line-height: 1.65; min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .45s ease, color .45s ease;
+    }
+
+    /* ── RL echo mark + wordmark (brand) ───────────────────────────────── */
+    .echo { position: relative; display: inline-block; line-height: .86; }
+    .echo .lyr { position: absolute; left: 0; top: 0; }
+    .echo .ab { font-family: var(--fn-mark); letter-spacing: 0;
+      -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.6px currentColor; }
+    .echo .base { display: inline-block; }
+    .echo .e3 { display: none; }
+    .nav-mark { font-size: 27px; }
+    [data-theme="light"] .echo .base { color: #1A1611; }
+    [data-theme="light"] .echo .e1 { display:block; left: var(--snug); top: calc(var(--snug)*.72); color: var(--green); mix-blend-mode: multiply; }
+    [data-theme="light"] .echo .e2 { display:block; left: calc(var(--snug)*2); top: calc(var(--snug)*1.5); color: var(--orange); mix-blend-mode: multiply; }
+    [data-theme="light"] .echo .e3 { display:none; }
+    [data-theme="dark"] .echo .e3 { display:block; left:0; top:0; color:#F4EEE3; }
+    [data-theme="dark"] .echo .e2 { display:block; left: var(--snug); top: calc(var(--snug)*.72); color: var(--yellow); mix-blend-mode: screen; }
+    [data-theme="dark"] .echo .e1 { display:none; }
+    [data-theme="dark"] .echo .base { color: var(--green-neon); mix-blend-mode: screen; transform: translate(calc(var(--snug)*2), calc(var(--snug)*1.44)); }
+    .nav-name { font-family: var(--fn-display); font-size: .92rem; letter-spacing: .02em; color: var(--t1); }
+    .nav-name b { font-weight: inherit; }
+    [data-theme="light"] .nav-name b { color: var(--green); }
+    [data-theme="dark"]  .nav-name b { color: var(--orange); }
+
+    /* ── Theme toggle + sliding wipe (View Transitions API) ────────────── */
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 100px;
+      background: var(--surf); color: var(--t1); border: 1px solid var(--bd-hi);
+      cursor: pointer; flex-shrink: 0;
+      transition: opacity .2s, border-color .2s, background-color .45s ease;
+    }
+    .theme-toggle:hover { opacity: .85; border-color: var(--ac-dim); }
+    .theme-toggle .tt-icon { width: 16px; height: 16px; }
+    [data-theme="dark"]  .theme-toggle .tt-moon { display: none; }
+    [data-theme="light"] .theme-toggle .tt-sun  { display: none; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 999; }
+    html[data-theme-direction="ltr"]::view-transition-new(root) { animation: wipe-ltr .4s ease-in-out; }
+    html[data-theme-direction="rtl"]::view-transition-new(root) { animation: wipe-rtl .4s ease-in-out; }
+    @keyframes wipe-ltr { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes wipe-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+    /* ── Sticky nav ────────────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100; padding: 0 2rem;
+      background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bd);
+    }
+    .nav-inner {
+      max-width: 760px; margin: 0 auto; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+
+    /* ── Content ───────────────────────────────────────────────────────── */
+    .container { max-width: 720px; margin: 0 auto; padding: 3.5rem 2rem 4rem; }
+    h1 { font-size: 2rem; font-weight: 700; color: var(--t1); letter-spacing: -.025em; margin-bottom: .5rem; }
+    .last-updated { font-family: var(--fn-mono); font-size: .78rem; letter-spacing: .04em; color: var(--t3); margin-bottom: 3rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; color: var(--t1); letter-spacing: -.01em; margin-top: 2.6rem; margin-bottom: 1rem; }
+    h3 { font-size: 1rem; font-weight: 700; color: var(--t1); margin-top: 1.5rem; margin-bottom: .5rem; }
+    p { font-size: .93rem; line-height: 1.85; color: var(--t2); margin-bottom: 1rem; }
+    ul, ol { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; }
+    li { font-size: .93rem; line-height: 1.85; color: var(--t2); margin-bottom: .3rem; }
+    ol { list-style: decimal; }
+    li::marker { color: var(--ac-dim); }
+    strong { color: var(--t1); font-weight: 700; }
+    a { color: var(--ac); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Copy for an assistant ───────────────────────────────────────── */
+    .copy-row { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin: -1.6rem 0 2.4rem; }
+    .copy-btn {
+      font: 700 .85rem var(--fn); color: var(--on-ac); background: var(--ac);
+      border: 0; border-radius: 100px; padding: .55rem 1.1rem; cursor: pointer;
+    }
+    .copy-btn:hover { opacity: .88; }
+    .copy-btn:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+    .copy-note { font-size: .8rem; color: var(--t3); }
+
+    /* ── The sharing icon, as the keyboard draws it ───────────────────── */
+    .shots { display: flex; gap: 1rem; flex-wrap: wrap; margin: .8rem 0 .4rem; }
+    .shots figure { margin: 0; }
+    .shots img { display: block; width: 130px; height: auto; border-radius: 8px; border: 1px solid var(--bd-hi); }
+    .shots figcaption { font-family: var(--fn-mono); font-size: .72rem; color: var(--t3); margin-top: .35rem; }
+    [data-theme="dark"] .for-light, [data-theme="light"] .for-dark { display: none; }
+
+    /* ── Footer ────────────────────────────────────────────────────────── */
+    footer { max-width: 720px; margin: 0 auto; padding: 2rem; border-top: 1px solid var(--bd); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-family: var(--fn-mono); font-size: .72rem; color: var(--t3); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { font-family: var(--fn-mono); font-size: .72rem; color: var(--t3); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--t2); }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 1.25rem; }
+      .container { padding: 2.5rem 1.25rem 3rem; }
+      footer { padding: 2rem 1.25rem; }
+      h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand" aria-label="Robust Labs home">
+        <span class="echo nav-mark" aria-hidden="true">
+          <span class="ab base">RL</span><span class="ab lyr e1">RL</span><span class="ab lyr e2">RL</span><span class="ab lyr e3">RL</span>
+        </span>
+        <span class="nav-name">ROBUST<b>·</b>LABS</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/>
+          <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+            <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+            <line x1="5.2" y1="5.2" x2="6.9" y2="6.9"/><line x1="17.1" y1="17.1" x2="18.8" y2="18.8"/>
+            <line x1="18.8" y1="5.2" x2="17.1" y2="6.9"/><line x1="6.9" y1="17.1" x2="5.2" y2="18.8"/>
+          </g>
+        </svg>
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container" id="disclaimer">
+    <h1>Third Wind privacy policy</h1>
+    <p class="last-updated">Last updated: December 16, 2026</p>
+    <div class="copy-row">
+      <button class="copy-btn" id="copy-page" type="button">Copy this page</button>
+      <span class="copy-note">Copies the whole page as text, ready to paste into an assistant.</span>
+    </div>
+
+    <h2>The short version</h2>
+    <p>Third Wind, the interval timer for iPhone and Apple Watch, <strong>collects nothing</strong>. It has no accounts, no ads, no analytics and no servers. Your workouts stay on your iPhone, your Apple Watch and in Apple Health, where you control them. Robust Labs never sees them.</p>
+
+    <h2>What stays on your devices</h2>
+    <ul>
+      <li>The workouts you build, and your settings.</li>
+      <li>Your past workouts and their summaries.</li>
+      <li>A log of what the app did, such as when a workout started and how it synced with your Watch. It stays on your iPhone and is never sent anywhere.</li>
+    </ul>
+    <p>Deleting the app deletes all of these. What it saved to Apple Health stays there until you delete it in the Health app.</p>
+
+    <h2>Apple Health</h2>
+    <p>Only with your permission, which you give or change at any time in Settings › Privacy &amp; Security › Health › Third Wind.</p>
+    <ul>
+      <li><strong>What it saves:</strong> each workout, with every interval inside it, its heart rate, active calories, distance, your effort rating, and the route of an outdoor workout.</li>
+      <li><strong>What it reads:</strong> heart rate, resting heart rate, calories, distance, steps, effort ratings and your past workouts, to show your summaries and compare workouts; and your date of birth, to estimate your heart rate zones.</li>
+    </ul>
+    <p>Health data is never used for advertising or sold, and Third Wind never sends it anywhere. If you sync Health with iCloud, Apple handles that under its own privacy policy.</p>
+
+    <h2>Location</h2>
+    <p>Only during an outdoor workout, and only while you use the app, to record your route and distance. The route is saved to Apple Health with the workout and nowhere else.</p>
+
+    <h2>Your iPhone and Apple Watch</h2>
+    <p>During a workout your iPhone and Apple Watch keep each other up to date directly, through Apple’s own connection between them. Nothing passes through Robust Labs.</p>
+
+    <h2>Sharing a workout</h2>
+    <p>Only when you choose to share one. The link carries the workout itself: its name and its steps, with their times. That part of the link comes after a “#”, which a browser never sends to a server, so only the people you send it to can see it.</p>
+
+    <h2>TestFlight</h2>
+    <p>If you test a beta through Apple’s TestFlight, Apple may share crash reports, and any feedback or screenshots you choose to send, with Robust Labs. We use them only to fix and improve Third Wind. Apple’s TestFlight terms cover what Apple collects.</p>
+
+    <h2>Children</h2>
+    <p>Third Wind is not made for children under 13 and collects nothing from anyone.</p>
+
+    <h2>Changes</h2>
+    <p>If this changes, the new version goes on this page with a new date. If Third Wind ever starts collecting anything, this page will say so first.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy in Third Wind: <a href="mailto:hey@robustlabs.xyz">hey@robustlabs.xyz</a>. Robust Labs LLC, Brooklyn, New York.</p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2026 Robust Labs LLC. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../privacy.html">Privacy Policy</a></li>
+        <li><a href="../terms.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      var f = document.getElementById('favicon');
+      if (f) f.href = t === 'light' ? '../assets/favicon-light.svg' : '../assets/favicon.svg';
+      try { localStorage.setItem('rl-theme', t); } catch (e) {}
+    }
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function toggleTheme() {
+      var cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      var next = cur === 'light' ? 'dark' : 'light';
+      if (!document.startViewTransition || reduceMotion.matches) { setTheme(next); return; }
+      document.documentElement.setAttribute('data-theme-direction', cur === 'light' ? 'ltr' : 'rtl');
+      document.startViewTransition(function () { setTheme(next); });
+    }
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+      btn.addEventListener('click', toggleTheme);
+    });
+
+    // Copies the page as plain Markdown, so a tester can hand it to an assistant whole.
+    function pageAsText() {
+      var clean = function (el) {
+        var copy = el.cloneNode(true);
+        copy.querySelectorAll('.shots').forEach(function (n) { n.remove(); });   // pictures, not text
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
+      var out = [];
+      document.querySelectorAll('#disclaimer > *').forEach(function (el) {
+        if (el.classList.contains('copy-row')) return;
+        var tag = el.tagName;
+        if (tag === 'H1') out.push('# ' + clean(el));
+        else if (tag === 'H2') out.push('## ' + clean(el));
+        else if (tag === 'H3') out.push('### ' + clean(el));
+        else if (tag === 'UL' || tag === 'OL') out.push(Array.prototype.map.call(el.children, function (li, i) {
+          return (tag === 'OL' ? (i + 1) + '. ' : '- ') + clean(li);
+        }).join('\n'));
+        else out.push(clean(el));
+      });
+      out.push('Source: ' + location.href);
+      return out.join('\n\n');
+    }
+    var copyBtn = document.getElementById('copy-page');
+    copyBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(pageAsText()).then(function () {
+        copyBtn.textContent = 'Copied';
+      }, function () {
+        copyBtn.textContent = 'Copy failed. Select the text instead.';
+      });
+      setTimeout(function () { copyBtn.textContent = 'Copy this page'; }, 2500);
+    });
+  </script>
+</body>
+</html>
